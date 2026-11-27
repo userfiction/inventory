@@ -147,8 +147,9 @@ export const createUserInventory = <Stats extends ItemStats = ItemStats>(
 
     // Mints an unused id via the NATIVE crypto.randomUUID (UUID v4) — the
     // same auto-id strategy as @presource/core's jsonTable
-    // (packages/presource/core/src/json/table.ts:147) and @presource/nexus
-    // (node.ts:402): no custom id tooling to maintain. Ids are opaque
+    // (packages/presource/core/src/json/table.ts:147) and the
+    // @presource/workspace node factory (`src/nexus/node.ts`, ex-@presource/nexus):
+    // no custom id tooling to maintain. Ids are opaque
     // tracking handles for saving/loading — no semantic content, no label
     // prefix; human meaning (display names) is caller-owned. The `issued`
     // re-check guarantees within-lifetime never-reuse (an astronomically
