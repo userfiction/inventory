@@ -339,7 +339,7 @@ function renderIcons(host: HTMLElement, owner: Owner): void {
 function trackedChip(owner: Owner, label: string, entry: TrackedEntry): HTMLElement {
     const chip = document.createElement('div');
     chip.className = 'chip tracked';
-    chip.draggable = true;
+    chip.setAttribute('draggable', 'true');
     chip.tabIndex = 0;
     chip.dataset.from = owner.id;
     chip.dataset.kind = 'tracked';
@@ -377,7 +377,7 @@ function trackedChip(owner: Owner, label: string, entry: TrackedEntry): HTMLElem
 function plainChip(owner: Owner, label: string): HTMLElement {
     const chip = document.createElement('div');
     chip.className = 'chip plain';
-    chip.draggable = true;
+    chip.setAttribute('draggable', 'true');
     chip.tabIndex = 0;
     chip.dataset.from = owner.id;
     chip.dataset.kind = 'plain';

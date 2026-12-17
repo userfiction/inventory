@@ -10,14 +10,16 @@
 // extend this one).
 // - TEST: this file is the vitest config when vitest runs with this package as
 //   cwd (package.json "test": "vitest run"), so the root's test settings
-//   (jsdom + globals) are mirrored here.
+//   (happy-dom + globals) are mirrored here.
 import { defineConfig } from 'vitest/config';
+import { fileURLToPath } from 'node:url';
 
 export default defineConfig({
     test: {
+        setupFiles: [fileURLToPath(new URL('../../../vitest.setup.ts', import.meta.url))],
         // Mirrors root vitest.config.ts so `vitest run` from this package dir
         // behaves exactly as before this config existed
-        environment: 'jsdom',
+        environment: 'happy-dom',
         globals: true,
         include: ['**/*.{test,spec}.{ts,tsx,js,jsx}'],
         passWithNoTests: true,
